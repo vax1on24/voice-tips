@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Базовые рекомендации для речевых технологий</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f4f9fc;
+            color: #1a2c38;
+            line-height: 1.45;
+        }
+
+        /* Основной контейнер с отступами под мобильные устройства */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 18px 50px;
+        }
+
+        /* Шапка */
+        .hero {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #d9f0f5;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #117888;
+            letter-spacing: 0.3px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1b4e5e, #2f8b9e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            color: #4b6e80;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Переключатель вкладок (tab bar) с плавным слайдером */
+        .tabs {
+            display: flex;
+            background: #ffffffdd;
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 6px;
+            margin: 28px 0 24px;
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.08);
+            border: 1px solid #cde3ea;
+        }
+
+        .tab-btn {
+            flex: 1;
+            text-align: center;
+            background: transparent;
+            border: none;
+            padding: 12px 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            color: #537e8f;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: #2f8b9e;
+            color: white;
+            box-shadow: 0 4px 10px rgba(47, 139, 158, 0.3);
+        }
+
+        .tab-btn .emoji {
+            font-size: 1.2rem;
+        }
+
+        /* Контент разделов */
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Карточка-совет (визуальная + рисунки в виде эмодзи/иконок) */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .advice-card {
+            background: white;
+            border-radius: 32px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02), 0 4px 8px rgba(0, 0, 0, 0.03);
+            transition: all 0.2s;
+            border: 1px solid #e2f0f5;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        /* Иллюстративная иконка (замена рисункам) — крупная и выразительная */
+
+.card-illustration {
+            font-size: 3.2rem;
+            background: #ebf6fa;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 3px #0001, 0 4px 8px #0001;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1d6b7c;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: #2e4b5c;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .tip-example {
+            background: #eef7fa;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            color: #136b7c;
+            font-weight: 500;
+            display: inline-block;
+            border-left: 3px solid #2f9eae;
+        }
+
+        /* Спец блок с настройками приватности/производительности (легкий) */
+        .extra-note {
+            background: #eaf3f7;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 20px 0;
+            border: 1px solid #cce3eb;
+        }
+
+        .extra-note p {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2a6c7c;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6f95a8;
+            margin-top: 35px;
+            border-top: 1px solid #cde3ec;
+            padding-top: 20px;
+        }
+
+        /* Адаптивные коррекции для совсем маленьких */
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 16px 16px 40px;
+            }
+            .advice-card {
+                padding: 16px;
+                gap: 12px;
+            }
+            .card-illustration {
+                width: 56px;
+                height: 56px;
+                font-size: 2.5rem;
+            }
+            .card-content h3 {
+                font-size: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Чек-лист (встроенный компактный, но без кода, простой) */
+        .checklist-mini {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 18px;
+            margin: 20px 0 10px;
+            border: 1px solid #cbe2ea;
+        }
+        .checklist-mini h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #1a5768;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .check-item-simple {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f6fbfd;
+            padding: 12px 14px;
+            border-radius: 22px;
+            margin-bottom: 8px;
+            border: 1px solid #ddeef4;
+        }
+        .check-item-simple span:first-child {
+            font-size: 1.3rem;
+        }
+        .check-item-simple span:last-child {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2d5f70;
+        }
+
+        /* Анимация тапов */
+        .tab-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="hero">
+        <div class="badge">✨ Просто о голосовых технологиях</div>
+        <h1>🗣️ Голос вокруг нас</h1>
+        <p>Умные колонки, ассистенты, диктовка — как подружиться с речью и получать максимум пользы</p>
+    </div>
+
+    <!-- Tab навигация -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab1">
+            <span class="emoji">🏠</span> Умная колонка
+        </button>
+        <button class="tab-btn" data-tab="tab2">
+            <span class="emoji">📱</span> Голос в телефоне
+        </butt
+</div>
+
+    <!-- РАЗДЕЛ 1: УМНАЯ КОЛОНКА (Алиса, Маруся и др.) -->
+    <div id="tab1" class="tab-pane active-pane">
+        <div class="card-list">
+            <div class="advice-card">
+                <div class="card-illustration">🔊</div>
+                <div class="card-content">
+                    <h3>Говорите как с человеком</h3>
+                    <p>Не нужно кричать или растягивать слова. Просто скажите естественно, чётко, но без напряжения. Колонка понимает разговорный темп.</p>
+                    <div class="tip-example">✨ «Алиса, включи расслабляющую музыку»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">📍</div>
+                <div class="card-content">
+                    <h3>Место и тишина — друзья</h3>
+                    <p>Поставьте колонку в центре комнаты, подальше от стен. Если работает вытяжка или пылесос, подойдите ближе или используйте кнопку.</p>
+                    <div class="tip-example">💡 Проветрили комнату — микрофоны слышат лучше</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">🎯</div>
+                <div class="card-content">
+                    <h3>Точные команды</h3>
+                    <p>Указывайте детали: исполнителя, время, название. Короткие запросы работают эффективнее запутанных фраз.</p>
+                    <div class="tip-example">❌ «Сделай музыку погромче» → ✅ «Алиса, громкость 7»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">🧩</div>
+                <div class="card-content">
+                    <h3>Исследуйте навыки</h3>
+                    <p>Спросите у ассистента: «Какие у тебя есть игры?» или «Запусти навык рецепты». Так вы откроете сотни полезных сценариев.</p>
+                    <div class="tip-example">🎲 «Алиса, давай сыграем в города»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">🛡️</div>
+                <div class="card-content">
+                    <h3>Безопасность и приватность</h3>
+                    <p>Просматривайте историю запросов в приложении, отключайте микрофон кнопкой, если не пользуетесь. Голосовые данные можно удалить.</p>
+                    <div class="tip-example">🔒 Настройки → Управление голосовыми записями</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Интерактивный чек-лист (простой, без localStorage, чтобы обычный пользователь оценил) -->
+        <div class="checklist-mini">
+            <h4>📋 Чек-лист владельца умной колонки</h4>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Поставил(а) колонку в месте без эха</span>
+            </div>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Попробовал(а) 3 разные команды: музыка, погода, таймер</span>
+            </div>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Настроил(а) голосовой профиль (узнавание голоса)</span>
+            </div>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Узнал(а) как отключить микрофон на колонке</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ 2: ГОЛОС В ТЕЛЕФОНЕ (диктовка, Siri, Google Ассистент) -->
+    <div id="tab2" class="tab-pane">
+        <div class="card-list">
+
+<div class="advice-card">
+                <div class="card-illustration">🎙️</div>
+                <div class="card-content">
+                    <h3>Диктовка сообщений и заметок</h3>
+                    <p>Просто нажмите на значок микрофона на клавиатуре. Диктуйте короткими фразами, называйте знаки препинания: «точка», «запятая».</p>
+                    <div class="tip-example">📝 «Купить молоко запятая хлеб и масло точка»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">⚡</div>
+                <div class="card-content">
+                    <h3>Быстрые действия без рук</h3>
+                    <p>Окей Google или Сири: поставь будильник, запусти навигатор, включи фонарик. Особенно удобно за рулём или во время готовки.</p>
+                    <div class="tip-example">🚗 «Окей Google, проложи маршрут до дома»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">🔇</div>
+                <div class="card-content">
+                    <h3>Тихие места и акцент</h3>
+                    <p>В шумном метро сложнее — подносите телефон ближе, говорите чуть отчётливей. Если ассистент ошибается, попробуйте произнести слово по слогам.</p>
+                    <div class="tip-example">🔄 «Позвони Анне» → «Позвони Анне с двумя н»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">🌍</div>
+                <div class="card-content">
+                    <h3>Используйте переводчик на ходу</h3>
+                    <p>Скажите: «Переведи на английский „где находится музей“» или запустите режим переводчика. Многие голосовые помощники работают с 40+ языками.</p>
+                    <div class="tip-example">🌐 «Алиса, переведи „спасибо“ на китайский»</div>
+                </div>
+            </div>
+
+            <div class="advice-card">
+                <div class="card-illustration">🧘</div>
+                <div class="card-content">
+                    <h3>Управление здоровьем и напоминания</h3>
+                    <p>Напомни выпить воду, запиши идею в заметки, начни тренировку. Голосовые помощники помогают соблюдать режим без лишних касаний.</p>
+                    <div class="tip-example">💊 «Сири, напомни принять витамины в 9 утра»</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="extra-note">
+            <p>💬 <strong>Совет профи:</strong> Если голосовой набор текста часто ошибается, тренируйте микрофон — в настройках Google/iPhone есть калибровка голоса. Также подключайте гарнитуру для лучшего шумоподавления.</p>
+        </div>
+
+        <!-- Простой чек-лист для телефона -->
+        <div class="checklist-mini">
+            <h4>📋 Чек-лист: используем голос в телефоне</h4>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Настроил(а) активацию «Окей Google» или «Привет Сири»</span>
+            </div>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Попробовал(а) диктовать смс или заметку голосом</span>
+            </div>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Создал(а) событие в календаре через голос</span>
+            </div>
+            <div class="check-item-simple" onclick="this.classList.toggle('checked'); this.querySelector('span:first-child').innerHTML = this.classList.contains('checked') ? '✅' : '⬜';">
+                <span>⬜</span><span>Задал(а) вопрос про погоду или курс валют без набора текста</span>
+            </div>
+
+
+<script>
+    // Переключение вкладок с сохранением активного состояния и адаптацией под мобильные
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    function switchTab(tabId) {
+        // Скрыть все панели
+        panes.forEach(pane => {
+            pane.classList.remove('active-pane');
+        });
+        // Убрать активный класс у кнопок
+        tabBtns.forEach(btn => {
+            btn.classList.remove('active');
+        });
+        // Показать выбранную
+        const activePane = document.getElementById(tabId);
+        if (activePane) activePane.classList.add('active-pane');
+        // Найти кнопку с соответствующим data-tab и сделать активной
+        const activeBtn = Array.from(tabBtns).find(btn => btn.getAttribute('data-tab') === tabId);
+        if (activeBtn) activeBtn.classList.add('active');
+        // Плавный скролл вверх, чтобы контент начинался с вкладки (удобство на мобильных)
+        window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const tabId = btn.getAttribute('data-tab');
+            if (tabId) switchTab(tabId);
+        });
+    });
+
+    // Простая инициализация чеклистов: дополнительный функционал — сохранять состояние для пунктов чек-листа (чекбоксы без localStorage, но с визуальным эффектом)
+    // Сделаем также, чтобы при клике на пункт он менял иконку стабильно, без сброса при переключении вкладок.
+    // Но поскольку динамические элементы чек-листов не пересоздаются и мы добавили onclick атрибутами на каждый .check-item-simple,
+    // Они будут работать отлично. Добавим инициализацию стилей: для отображения галочек, чтобы сохранялсяchecked при переключении.
+    // Дополнительно: маленький фикс для уже отмеченных пунктов (сохранять стиль)
+    function initChecklistItems() {
+        const items = document.querySelectorAll('.check-item-simple');
+        items.forEach(item => {
+            const spanCheck = item.querySelector('span:first-child');
+            // Если мы не сохраняем состояние в localStorage, просто оставляем как есть. Но пользователю будет приятно видеть,
+            // что после переключения вкладок чеклисты не сбрасываются? Они не сбрасываются, т.к. DOM не меняется и классы хранятся.
+            // Однако HTML-элементы сами хранят состояние класса checked и текст. Добавим проверку при загрузке: если есть класс checked,
+            // то установим правильную иконку.
+            if (item.classList.contains('checked')) {
+                if (spanCheck) spanCheck.innerHTML = '✅';
+            } else {
+                if (spanCheck && spanCheck.innerHTML !== '✅') spanCheck.innerHTML = '⬜';
+            }
+        });
+    }
+
+    // Также для обработки onclick централизованно: добавим прослушку на родителя
+    document.querySelectorAll('.check-item-simple').forEach(el => {
+        // Чтобы избежать двойного вешания, удалим потенциальные дубли, но лучше переопределим onclick через addEventListener
+        // Однако из-за inline onclick может быть конфликт. Перепишем более надёжно: удалим атрибут onclick и добавим обработчик.
+        const oldOnclick = el.getAttribute('onclick');
+        if (oldOnclick) {
+            el.removeAttribute('onclick');
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                el.classList.toggle('checked');
+                const iconSpan = el.querySelector('span:first-child');
+                if (iconSpan) {
+                    iconSpan.innerHTML = el.classList.contains('checked') ? '✅' : '⬜';
+                }
+            });
+        }
+    });
+
+    initChecklistItems();
+    // Корректировка для мобильных, если табы скрывают часть контента, не ломается.
+
+// Дополнительно сделаем так, чтобы при первом заходе активный раздел отображался корректно
+    const activeTab = document.querySelector('.tab-btn.active');
+    if (activeTab) {
+        const tabId = activeTab.getAttribute('data-tab');
+        if (tabId) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active-pane'));
+            const targetPane = document.getElementById(tabId);
+            if(targetPane) targetPane.classList.add('active-pane');
+        }
+    }
+    // Обработка тапов: плавный скролл только если пользователь нажал на кнопку — уже реализовано.
+    // Добавим удобство для чеклистов, чтобы они не теряли состояния при переключении разделов (DOM сохраняется)
+    // Также добавим поддержку современных жестов
+</script>
+</body>
+</html>
